@@ -1,0 +1,133 @@
+{
+  "name": "VN SME - Doi Soat Chuyen Khoan SePay & Cap Nhat Don Hang Google Sheets + Canh Bao Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sepay-payment-webhook",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-sepay",
+      "name": "1. Webhook Nhan Giao Dich SePay/Casso",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json.body || $input.first().json;\nconst content = String(payload.content || payload.description || '').toUpperCase();\nconst amount = Number(payload.transferAmount || payload.amount || 0);\nconst txId = String(payload.id || payload.referenceCode || Date.now());\nconst match = content.match(/DH\\d{4,10}/);\nconst orderCode = match ? match[0] : 'KHONG_RO_MA_DON';\nreturn [{ json: { txId, orderCode, amountReceived: amount, rawContent: content, bank: payload.gateway || 'BANK', receivedAt: new Date().toISOString() } }];"
+      },
+      "id": "node-parse-order",
+      "name": "2. Tach Ma Don Hang (DHxxxx) & So Tien",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "operation": "lookup",
+        "documentId": { "__rl": true, "mode": "id", "value": "REPLACE_WITH_GOOGLE_SHEET_ID" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "DonHang" },
+        "lookupColumn": "MaDon",
+        "lookupValue": "={{ $json.orderCode }}"
+      },
+      "id": "node-lookup-sheet",
+      "name": "3. Tra Cuu Don Hang Tren Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ Number($('2. Tach Ma Don Hang (DHxxxx) & So Tien').item.json.amountReceived) }}",
+              "rightValue": "={{ Number($json.TongTien || 0) }}",
+              "operator": { "type": "number", "operation": "gte" }
+            },
+            {
+              "leftValue": "={{ $json.MaDon }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "notEmpty" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-check-amount",
+      "name": "4. Kiem Tra Khop Ma Don & Du Tien?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [940, 300]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": { "__rl": true, "mode": "id", "value": "REPLACE_WITH_GOOGLE_SHEET_ID" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "DonHang" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "MaDon": "={{ $json.MaDon }}",
+            "TrangThai": "DA_THANH_TOAN",
+            "SoTienNhan": "={{ $('2. Tach Ma Don Hang (DHxxxx) & So Tien').item.json.amountReceived }}",
+            "MaGiaoDich": "={{ $('2. Tach Ma Don Hang (DHxxxx) & So Tien').item.json.txId }}",
+            "ThoiGianKhop": "={{ $('2. Tach Ma Don Hang (DHxxxx) & So Tien').item.json.receivedAt }}"
+          },
+          "matchingColumns": ["MaDon"]
+        }
+      },
+      "id": "node-update-paid",
+      "name": "5A. Cap Nhat DA_THANH_TOAN Tren Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1200, 200]
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_TELEGRAM_CHAT_ID",
+        "text": "={{ '✅ KHOP DON ' + $json.MaDon + '\\nKhach: ' + ($json.TenKhach || 'N/A') + '\\nTien nhan: ' + $('2. Tach Ma Don Hang (DHxxxx) & So Tien').item.json.amountReceived.toLocaleString('vi-VN') + ' VND\\nTrang thai: DA_THANH_TOAN' }}"
+      },
+      "id": "node-notify-ok",
+      "name": "6A. Bao Chot Don Thanh Cong (Telegram/Zalo Webhook)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1460, 200]
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_TELEGRAM_CHAT_ID",
+        "text": "={{ '⚠️ CANH BAO LECH TIEN / KHONG THAY DON\\nMa tach duoc: ' + $('2. Tach Ma Don Hang (DHxxxx) & So Tien').item.json.orderCode + '\\nTien chuyen: ' + $('2. Tach Ma Don Hang (DHxxxx) & So Tien').item.json.amountReceived.toLocaleString('vi-VN') + ' VND\\nNoi dung CK: ' + $('2. Tach Ma Don Hang (DHxxxx) & So Tien').item.json.rawContent }}"
+      },
+      "id": "node-notify-alert",
+      "name": "5B. Canh Bao Sai Tien / Sai Ma Don Cho Ke Toan",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1200, 420]
+    }
+  ],
+  "connections": {
+    "1. Webhook Nhan Giao Dich SePay/Casso": {
+      "main": [[{ "node": "2. Tach Ma Don Hang (DHxxxx) & So Tien", "type": "main", "index": 0 }]]
+    },
+    "2. Tach Ma Don Hang (DHxxxx) & So Tien": {
+      "main": [[{ "node": "3. Tra Cuu Don Hang Tren Google Sheets", "type": "main", "index": 0 }]]
+    },
+    "3. Tra Cuu Don Hang Tren Google Sheets": {
+      "main": [[{ "node": "4. Kiem Tra Khop Ma Don & Du Tien?", "type": "main", "index": 0 }]]
+    },
+    "4. Kiem Tra Khop Ma Don & Du Tien?": {
+      "main": [
+        [{ "node": "5A. Cap Nhat DA_THANH_TOAN Tren Sheets", "type": "main", "index": 0 }],
+        [{ "node": "5B. Canh Bao Sai Tien / Sai Ma Don Cho Ke Toan", "type": "main", "index": 0 }]
+      ]
+    },
+    "5A. Cap Nhat DA_THANH_TOAN Tren Sheets": {
+      "main": [[{ "node": "6A. Bao Chot Don Thanh Cong (Telegram/Zalo Webhook)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

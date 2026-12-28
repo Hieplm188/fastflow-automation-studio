@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant Quote & Invoice Studio — Portfolio Asset #4</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --background: #0f172a; --card: #1e293b; --border: #334155;
+      --foreground: #f8fafc; --muted-foreground: #94a3b8;
+      --primary: #38bdf8; --primary-foreground: #0f172a;
+      --secondary: #334155; --secondary-foreground: #f8fafc;
+      --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+    }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--background); color: var(--foreground); font-size: 14px; line-height: 1.5; }
+    .max-w-6xl { max-width: 1152px; margin: 0 auto; padding: 20px 16px; }
+    .space-y-5 > * + * { margin-top: 20px; } .space-y-4 > * + * { margin-top: 16px; }
+    .grid { display: grid; gap: 12px; }
+    @media (min-width: 1024px) { .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } .lg\:col-span-7 { grid-column: span 7 / span 7; } .lg\:col-span-5 { grid-column: span 5 / span 5; } }
+    @media (min-width: 640px) { .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sm\:col-span-2 { grid-column: span 2 / span 2; } }
+    .rounded-xl { border-radius: 12px; } .rounded-lg { border-radius: 8px; }
+    .border { border: 1px solid var(--border); } .p-4 { padding: 16px; } .p-5 { padding: 20px; }
+    input, select { background: var(--background); color: var(--foreground); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; width: 100%; }
+    button { border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); }
+    pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+    .hidden { display: none; }
+    @media print { .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+    .preset-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div style="background:#0b1120;border-bottom:1px solid #26344d;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;"><a href="/" style="color:#38bdf8;font-weight:700;text-decoration:none;">← Back to FastFlow Automation Studio</a><a href="mailto:hiep1882002@gmail.com?subject=FastFlow%20Custom%20Order" style="color:#22c55e;font-weight:600;text-decoration:none;">Order Custom Setup →</a></div>
+  <div class="max-w-6xl mx-auto px-4 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="no-print flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-xl font-bold tracking-tight">Instant Quote &amp; Invoice Studio</h1>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--primary)]">Portfolio Asset #4 (Upwork / Fiverr)</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          Replaces 10 hrs/week of manual quoting — interactive service calculator + instant client quote + n8n/CRM webhook payload ready to deploy.
+        </p>
+      </div>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button data-preset="detailing" class="preset-btn preset-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] cursor-pointer">Auto Detailing</button>
+        <button data-preset="cleaning" class="preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">Commercial Cleaning</button>
+        <button data-preset="agency" class="preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">AI Automation Agency</button>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left: Config & Calculator -->
+      <section class="no-print lg:col-span-7 space-y-4">
+        <!-- Live Branding Bar -->
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">1. Business Branding (Customize in 10s for Client Demos)</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Live Preview →</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+            <label class="sm:col-span-2 block">
+              <span class="text-[var(--muted-foreground)]">Business Name</span>
+              <input id="bizName" type="text" value="Apex Mobile Auto Detailing" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+            </label>
+            <label class="block">
+              <span class="text-[var(--muted-foreground)]">Tax (%)</span>
+              <input id="taxPct" type="number" min="0" max="30" step="0.5" value="8" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            </label>
+            <label class="block">
+              <span class="text-[var(--muted-foreground)]">Deposit (%)</span>
+              <input id="depositPct" type="number" min="0" max="100" step="5" value="25" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Package & Size -->
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+          <h2 class="text-sm font-semibold">2. Select Package, Scope &amp; Add-Ons</h2>
+
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)] mb-2">Core Service Package</div>
+            <div id="packagesGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block text-xs">
+              <span id="sizeLabel" class="text-[var(--muted-foreground)]">Vehicle Size / Tier</span>
+              <select id="sizeSelect" class="mt-1 w-full px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></select>
+            </label>
+            <label class="block text-xs">
+              <span class="text-[var(--muted-foreground)]">Promo / Returning Discount ($)</span>
+              <input id="discountAmt" type="number" min="0" step="5" value="0" class="mt-1 w-full px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            </label>
+          </div>
+
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)] mb-2">Optional Add-Ons</div>
+            <div id="addonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Client Info -->
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <h2 class="text-sm font-semibold">3. Client Details (Auto-Populates Invoice &amp; Webhook)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <input id="clientName" type="text" value="Sarah Jenkins" placeholder="Client Name" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+            <input id="clientEmail" type="email" value="sarah@jenkinsstudio.com" placeholder="Client Email" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+            <input id="clientNote" type="text" value="2024 SUV — heavy pet hair in trunk" placeholder="Condition / Notes" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live Printable Quote + Automation Output -->
+      <section class="lg:col-span-5 space-y-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <div>
+              <div id="invBizName" class="text-base font-bold">Apex Mobile Auto Detailing</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Instant Estimate &amp; Booking Summary</div>
+            </div>
+            <div class="text-right text-xs font-mono">
+              <div id="invNumber" class="font-semibold text-[var(--primary)]">#QT-2026-1042</div>
+              <div id="invDate" class="text-[var(--muted-foreground)]">Valid 7 days</div>
+            </div>
+          </div>
+
+          <div class="text-xs space-y-1">
+            <div><span class="text-[var(--muted-foreground)]">Prepared for:</span> <strong id="invClientName">Sarah Jenkins</strong> (<span id="invClientEmail">sarah@jenkinsstudio.com</span>)</div>
+            <div><span class="text-[var(--muted-foreground)]">Notes:</span> <span id="invClientNote">2024 SUV — heavy pet hair in trunk</span></div>
+          </div>
+
+          <div class="border-t border-b border-[var(--border)] py-3 space-y-2 text-xs" id="lineItemsBox"></div>
+
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Subtotal</span><span id="outSubtotal" class="font-mono tabular-nums">$0.00</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Discount</span><span id="outDiscount" class="font-mono tabular-nums text-[var(--success)]">-$0.00</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Tax (<span id="outTaxLbl">8</span>%)</span><span id="outTax" class="font-mono tabular-nums">$0.00</span></div>
+            <div class="flex justify-between text-base font-bold pt-2 border-t border-[var(--border)]">
+              <span>Estimated Total</span>
+              <span id="outTotal" class="font-mono tabular-nums text-[var(--primary)]">$0.00</span>
+            </div>
+            <div class="flex justify-between text-xs font-semibold text-[var(--success)]">
+              <span>Booking Deposit Due (<span id="outDepLbl">25</span>%)</span>
+              <span id="outDeposit" class="font-mono tabular-nums">$0.00</span>
+            </div>
+          </div>
+
+          <div id="toastMsg" class="hidden text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--success)]"></div>
+
+          <div class="no-print grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <button id="btnCopyQuote" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Copy Quote Text</button>
+            <button id="btnCopyJson" type="button" class="px-3 py-2 text-xs font-medium rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">Copy n8n JSON</button>
+            <button id="btnPrint" type="button" class="px-3 py-2 text-xs font-medium rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Print / PDF</button>
+          </div>
+        </div>
+
+        <!-- Live Webhook JSON Preview -->
+        <div class="no-print rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold">n8n / CRM Webhook Payload Preview</span>
+            <span class="text-[var(--muted-foreground)] font-mono">POST /webhook/new-quote</span>
+          </div>
+          <pre id="webhookPreview" class="text-xs font-mono bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 overflow-x-auto text-[var(--muted-foreground)]"></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      detailing: {
+        biz: "Apex Mobile Auto Detailing",
+        sizeLabel: "Vehicle Size",
+        packages: [
+          { id: "p1", name: "Express Wash & Vac", price: 95, desc: "Exterior foam wash + interior vacuum" },
+          { id: "p2", name: "Full Interior & Exterior", price: 220, desc: "Deep shampoo, steam, clay & sealant" },
+          { id: "p3", name: "Ceramic Pro Shield", price: 590, desc: "1-stage polish + 2-yr ceramic coat" }
+        ],
+        sizes: [
+          { label: "Sedan / Coupe (1.0x)", mult: 1.0 },
+          { label: "Mid-Size SUV / Crossover (1.2x)", mult: 1.2 },
+          { label: "Large Truck / Minivan (1.35x)", mult: 1.35 }
+        ],
+        addons: [
+          { id: "a1", name: "Heavy Pet Hair Removal", price: 55, checked: true },
+          { id: "a2", name: "Headlight Restoration", price: 65, checked: false },
+          { id: "a3", name: "Engine Bay Detail", price: 45, checked: false },
+          { id: "a4", name: "Ozone Odor Treatment", price: 75, checked: false }
+        ]
+      },
+      cleaning: {
+        biz: "ClearSpace Commercial Cleaning",
+        sizeLabel: "Office / Facility Size",
+        packages: [
+          { id: "p1", name: "Standard Weekly Clean", price: 180, desc: "Desks, floors, restrooms, trash" },
+          { id: "p2", name: "Deep Sanitization", price: 360, desc: "Full disinfection + kitchen & glass" },
+          { id: "p3", name: "Move-In / Post-Renovation", price: 540, desc: "Heavy dust removal + floor polish" }
+        ],
+        sizes: [
+          { label: "Under 1,500 sq ft (1.0x)", mult: 1.0 },
+          { label: "1,500 – 3,500 sq ft (1.45x)", mult: 1.45 },
+          { label: "3,500 – 6,000 sq ft (2.0x)", mult: 2.0 }
+        ],
+        addons: [
+          { id: "a1", name: "Interior Window Washing", price: 85, checked: true },
+          { id: "a2", name: "Carpet Steam Extraction", price: 120, checked: false },
+          { id: "a3", name: "Weekend / After-Hours Slot", price: 60, checked: false },
+          { id: "a4", name: "Eco-Friendly Supplies Kit", price: 30, checked: false }
+        ]
+      },
+      agency: {
+        biz: "FastFlow Automation Studio",
+        sizeLabel: "Integration Complexity",
+        packages: [
+          { id: "p1", name: "Lead Cleaning & Audit", price: 45, desc: "Clean up to 15K rows + bounce report" },
+          { id: "p2", name: "Starter n8n Workflow", price: 150, desc: "1 trigger + Sheets/CRM + alerts" },
+          { id: "p3", name: "Full Ops Automation Pack", price: 490, desc: "Multi-step n8n + custom web tool" }
+        ],
+        sizes: [
+          { label: "Single Tool / Standard (1.0x)", mult: 1.0 },
+          { label: "Multi-API / Custom Webhook (1.5x)", mult: 1.5 },
+          { label: "Enterprise / Self-Hosted VPS (2.0x)", mult: 2.0 }
+        ],
+        addons: [
+          { id: "a1", name: "24h Priority Delivery", price: 75, checked: false },
+          { id: "a2", name: "Interactive Client Web UI", price: 120, checked: true },
+          { id: "a3", name: "Error Alerting + Retry Guard", price: 60, checked: false },
+          { id: "a4", name: "30-Day Maintenance Retainer", price: 150, checked: false }
+        ]
+      }
+    };
+
+    let currentPresetKey = "detailing";
+    let selectedPkgId = "p2";
+    let selectedAddons = new Set();
+
+    function fmt(n) { return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+    function loadPreset(key) {
+      currentPresetKey = key;
+      const p = PRESETS[key];
+      document.getElementById("bizName").value = p.biz;
+      document.getElementById("sizeLabel").textContent = p.sizeLabel;
+      selectedPkgId = p.packages[1].id;
+      selectedAddons = new Set(p.addons.filter(a => a.checked).map(a => a.id));
+
+      const sizeSel = document.getElementById("sizeSelect");
+      sizeSel.innerHTML = p.sizes.map((s, idx) => `<option value="${s.mult}" ${idx === 1 ? "selected" : ""}>${s.label}</option>`).join("");
+
+      document.querySelectorAll(".preset-btn").forEach(b => {
+        b.className = b.dataset.preset === key
+          ? "preset-btn preset-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] cursor-pointer"
+          : "preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer";
+      });
+      renderSelectors();
+      recalc();
+    }
+
+    function renderSelectors() {
+      const p = PRESETS[currentPresetKey];
+      const pkgBox = document.getElementById("packagesGrid");
+      pkgBox.innerHTML = p.packages.map(pkg => {
+        const active = pkg.id === selectedPkgId;
+        return `<button type="button" data-pkg="${pkg.id}" class="pkg-btn text-left p-3 rounded-lg border transition cursor-pointer ${active ? "border-[var(--primary)] bg-[var(--background)]" : "border-[var(--border)] bg-[var(--background)]/50 hover:border-[var(--primary)]"}">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-semibold">${pkg.name}</span>
+            <span class="text-xs font-mono font-bold text-[var(--primary)]">${fmt(pkg.price)}</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">${pkg.desc}</div>
+        </button>`;
+      }).join("");
+      pkgBox.querySelectorAll(".pkg-btn").forEach(btn => {
+        btn.addEventListener("click", () => { selectedPkgId = btn.dataset.pkg; renderSelectors(); recalc(); });
+      });
+
+      const addBox = document.getElementById("addonsGrid");
+      addBox.innerHTML = p.addons.map(a => {
+        const checked = selectedAddons.has(a.id);
+        return `<label class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs cursor-pointer">
+          <span class="flex items-center gap-2"><input type="checkbox" data-addon="${a.id}" ${checked ? "checked" : ""} class="addon-chk accent-[var(--primary)]" /> ${a.name}</span>
+          <span class="font-mono font-semibold text-[var(--foreground)]">+${fmt(a.price)}</span>
+        </label>`;
+      }).join("");
+      addBox.querySelectorAll(".addon-chk").forEach(chk => {
+        chk.addEventListener("change", () => {
+          if (chk.checked) selectedAddons.add(chk.dataset.addon);
+          else selectedAddons.delete(chk.dataset.addon);
+          recalc();
+        });
+      });
+    }
+
+    function computeState() {
+      const p = PRESETS[currentPresetKey];
+      const pkg = p.packages.find(x => x.id === selectedPkgId) || p.packages[0];
+      const sizeSel = document.getElementById("sizeSelect");
+      const mult = Number(sizeSel.value || 1);
+      const sizeText = sizeSel.options[sizeSel.selectedIndex]?.text || "";
+      const baseAdjusted = pkg.price * mult;
+      const addons = p.addons.filter(a => selectedAddons.has(a.id));
+      const addonsTotal = addons.reduce((acc, a) => acc + a.price, 0);
+      const subtotal = baseAdjusted + addonsTotal;
+      const discount = Math.min(subtotal, Math.max(0, Number(document.getElementById("discountAmt").value || 0)));
+      const taxPct = Math.max(0, Number(document.getElementById("taxPct").value || 0));
+      const depPct = Math.max(0, Math.min(100, Number(document.getElementById("depositPct").value || 0)));
+      const taxable = subtotal - discount;
+      const tax = taxable * (taxPct / 100);
+      const total = taxable + tax;
+      const deposit = total * (depPct / 100);
+
+      return {
+        quote_id: document.getElementById("invNumber").textContent,
+        business: document.getElementById("bizName").value.trim() || p.biz,
+        niche: currentPresetKey,
+        client: {
+          name: document.getElementById("clientName").value.trim(),
+          email: document.getElementById("clientEmail").value.trim(),
+          notes: document.getElementById("clientNote").value.trim()
+        },
+        package: { name: pkg.name, base_price: pkg.price, size_tier: sizeText, multiplier: mult, adjusted_price: Number(baseAdjusted.toFixed(2)) },
+        addons: addons.map(a => ({ name: a.name, price: a.price })),
+        totals: {
+          subtotal: Number(subtotal.toFixed(2)),
+          discount: Number(discount.toFixed(2)),
+          tax_pct: taxPct,
+          tax: Number(tax.toFixed(2)),
+          total: Number(total.toFixed(2)),
+          deposit_pct: depPct,
+          deposit_due: Number(deposit.toFixed(2))
+        }
+      };
+    }
+
+    function recalc() {
+      const data = computeState();
+      document.getElementById("invBizName").textContent = data.business;
+      document.getElementById("invClientName").textContent = data.client.name || "—";
+      document.getElementById("invClientEmail").textContent = data.client.email || "—";
+      document.getElementById("invClientNote").textContent = data.client.notes || "—";
+
+      const lines = [
+        `<div class="flex justify-between gap-2"><div><div class="font-medium">${data.package.name}</div><div class="text-[var(--muted-foreground)]">${data.package.size_tier}</div></div><span class="font-mono font-semibold">${fmt(data.package.adjusted_price)}</span></div>`
+      ];
+      for (const a of data.addons) {
+        lines.push(`<div class="flex justify-between gap-2 text-[var(--muted-foreground)]"><span>+ ${a.name}</span><span class="font-mono">${fmt(a.price)}</span></div>`);
+      }
+      document.getElementById("lineItemsBox").innerHTML = lines.join("");
+
+      document.getElementById("outSubtotal").textContent = fmt(data.totals.subtotal);
+      document.getElementById("outDiscount").textContent = "-" + fmt(data.totals.discount);
+      document.getElementById("outTaxLbl").textContent = data.totals.tax_pct;
+      document.getElementById("outTax").textContent = fmt(data.totals.tax);
+      document.getElementById("outTotal").textContent = fmt(data.totals.total);
+      document.getElementById("outDepLbl").textContent = data.totals.deposit_pct;
+      document.getElementById("outDeposit").textContent = fmt(data.totals.deposit_due);
+      document.getElementById("webhookPreview").textContent = JSON.stringify(data, null, 2);
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => btn.addEventListener("click", () => loadPreset(btn.dataset.preset)));
+    ["bizName", "taxPct", "depositPct", "sizeSelect", "discountAmt", "clientName", "clientEmail", "clientNote"]
+      .forEach(id => document.getElementById(id).addEventListener("input", recalc));
+
+    document.getElementById("btnCopyQuote").addEventListener("click", async () => {
+      const d = computeState();
+      const txt = `${d.business} — Estimate ${d.quote_id}\nClient: ${d.client.name}\nService: ${d.package.name} (${d.package.size_tier}) — ${fmt(d.package.adjusted_price)}\nAdd-ons: ${d.addons.length ? d.addons.map(a => `${a.name} (${fmt(a.price)})`).join(", ") : "None"}\nTotal: ${fmt(d.totals.total)} (Deposit to book: ${fmt(d.totals.deposit_due)})\nReply YES to lock in your slot!`;
+      try { await navigator.clipboard.writeText(txt); toast("Copied formatted client quote!"); } catch { prompt("Copy quote:", txt); }
+    });
+
+    document.getElementById("btnCopyJson").addEventListener("click", async () => {
+      const json = JSON.stringify(computeState(), null, 2);
+      try { await navigator.clipboard.writeText(json); toast("Copied n8n/CRM JSON webhook payload!"); } catch { prompt("Copy JSON:", json); }
+    });
+
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+    loadPreset("detailing");
+  </script>
+</body>
+</html>

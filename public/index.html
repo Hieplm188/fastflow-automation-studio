@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FastFlow Automation Studio — B2B Lead Cleaning, Instant Quotes & Workflow Automation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #162033;
+      --border: #26344d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #22c55e;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      border: 1px solid var(--border); transition: transform 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #04121d; border: none; }
+    .btn-secondary { background: var(--card); color: var(--text); }
+    .btn-green { background: var(--green); color: #052e16; border: none; }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 54px); line-height: 1.1; font-weight: 800;
+      letter-spacing: -0.03em; margin: 18px auto 16px; max-width: 820px;
+    }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 660px; margin: 0 auto 28px; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .trust-row {
+      margin-top: 34px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+      font-size: 13px; color: var(--muted);
+    }
+    .trust-row strong { color: var(--text); }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .card-body h3 { margin: 0; font-size: 20px; }
+    .card-body p { margin: 0; color: var(--muted); font-size: 14px; }
+    .features { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 6px; font-size: 13px; color: #cbd5e1; }
+    .features li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+    /* Pricing */
+    .price-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .price-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35); }
+    .price { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; }
+    .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 999px; background: rgba(34, 197, 94, 0.16); color: var(--green);
+      width: fit-content;
+    }
+
+    /* Order CTA Banner */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(34, 197, 94, 0.10));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px; padding: 36px 28px; text-align: center;
+    }
+    .cta-box h2 { margin: 0 0 10px; font-size: 26px; }
+    .cta-box p { margin: 0 auto 22px; max-width: 600px; color: var(--muted); font-size: 15px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span> FastFlow Automation Studio</a>
+      <div class="nav-links">
+        <a href="#demos">Live Interactive Demos</a>
+        <a href="#pricing">Fixed Pricing</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#order" class="btn btn-primary" style="padding: 7px 14px; font-size: 13px;">Start a Project</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div class="pill">⚡ 24–48h Turnaround • Fixed USD Pricing • Live Working Demos</div>
+    <h1>Eliminate Messy Spreadsheets &amp; Manual Quoting in 24 Hours</h1>
+    <p>
+      We deliver clean, verified B2B lead lists, custom instant quote calculators, and automated n8n workflows — built cleanly with zero monthly software bloat. Try both live tools right now before ordering.
+    </p>
+    <div class="hero-actions">
+      <a href="/lead-audit" class="btn btn-primary">Try Live Lead Audit Tool →</a>
+      <a href="/quote-studio" class="btn btn-secondary">Try Instant Quote Calculator →</a>
+      <a href="#pricing" class="btn btn-secondary">View Fixed Packages</a>
+    </div>
+    <div class="trust-row">
+      <span><strong>✓ 100% Ownership</strong> — Keep your clean files &amp; workflows</span>
+      <span><strong>✓ Live Preview First</strong> — Verify output quality before full delivery</span>
+      <span><strong>✓ Fast Payout Safe</strong> — PayPal Invoice, Wise, Upwork &amp; Fiverr</span>
+    </div>
+  </header>
+
+  <section id="demos" class="container">
+    <div class="section-head">
+      <h2>Test Our Live Automation Tools Right Now</h2>
+      <p>No signup required. Click either demo below to see exact output quality in real time.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <img src="/assets/gig1_lead_cleaning.jpg" alt="B2B Lead Cleaning and Audit" class="card-img" />
+        <div class="card-body">
+          <span class="badge">Live Tool #1 • Data Cleaning</span>
+          <h3>B2B Lead Cleaning &amp; Bounce-Risk Audit Studio</h3>
+          <p>Drop any messy CSV contact list to deduplicate across email, phone, and company domain, recover email typos (<code>gmial.com → gmail.com</code>), run live DNS/MX domain checks, and export CRM-ready CSV files.</p>
+          <ul class="features">
+            <li>Multi-key deduplication (email + normalized phone + domain)</li>
+            <li>Live server MX/DNS domain resolution check</li>
+            <li>Lead scoring (Tier A / B / C) + Executive Bounce Audit report</li>
+          </ul>
+          <div style="margin-top:auto; display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/lead-audit" class="btn btn-primary">Launch Live Lead Auditor →</a>
+            <a href="#pricing" class="btn btn-secondary">Order Cleanup ($15+)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="/assets/gig2_quote_automation.jpg" alt="Instant Quote Calculator and n8n Workflow" class="card-img" />
+        <div class="card-body">
+          <span class="badge">Live Tool #2 • Service Automation</span>
+          <h3>Instant Quote Calculator + n8n Webhook Studio</h3>
+          <p>Built for service businesses (Auto Detailing, Commercial Cleaning, Agencies) tired of spending 10 hours/week writing manual quotes. Computes packages, size multipliers, add-ons, tax, deposit, printable PDF, and webhook JSON.</p>
+          <ul class="features">
+            <li>Switch presets or brand for any business in 10 seconds</li>
+            <li>One-click printable Estimate / Invoice PDF summary</li>
+            <li>Structured JSON webhook payload ready for n8n &amp; Google Sheets</li>
+          </ul>
+          <div style="margin-top:auto; display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/quote-studio" class="btn btn-primary">Launch Quote Calculator →</a>
+            <a href="#pricing" class="btn btn-secondary">Order Custom Setup ($45+)</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="pricing" class="container">
+    <div class="section-head">
+      <h2>Simple Fixed-Price Packages (No Retainer Lock-In)</h2>
+      <p>Clear scope agreed upfront. Every order includes clean handoff documentation so you own 100% of what we deliver.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="price-card">
+        <div>
+          <span class="badge">Fastest Start</span>
+          <h3 style="margin:10px 0 6px;">Lead List Cleanup</h3>
+          <div class="price">$15 <span>– $45 flat</span></div>
+          <p style="color:var(--muted); font-size:13px; margin:8px 0 14px;">Delivered within 12–24 hours.</p>
+          <ul class="features">
+            <li>Up to 5,000 rows ($15) or 15,000 rows ($45)</li>
+            <li>Email, phone &amp; company deduplication</li>
+            <li>Typo recovery &amp; disposable domain removal</li>
+            <li>Live MX/DNS check + Tier A/B/C scoring</li>
+            <li>CRM-ready CSV + 1-page Audit Summary</li>
+          </ul>
+        </div>
+        <a href="mailto:hiep1882002@gmail.com?subject=Order%3A%20B2B%20Lead%20List%20Cleanup%20(%2415-%2445)&body=Hi%20FastFlow%2C%0A%0AI%20would%20like%20to%20clean%20a%20CSV%20lead%20list.%0A-%20Approx%20rows%3A%20%0A-%20Goal%20%2F%20CRM%3A%20%0A-%20Preferred%20payment%20(PayPal%20%2F%20Fiverr%20%2F%20Upwork)%3A%20" class="btn btn-secondary">Request Cleanup →</a>
+      </div>
+
+      <div class="price-card featured">
+        <div>
+          <span class="badge" style="background:rgba(56,189,248,0.18); color:var(--accent);">Most Popular</span>
+          <h3 style="margin:10px 0 6px;">Starter n8n / Quote Automation</h3>
+          <div class="price">$95 <span>– $150 flat</span></div>
+          <p style="color:var(--muted); font-size:13px; margin:8px 0 14px;">Delivered within 24–48 hours.</p>
+          <ul class="features">
+            <li>Custom Instant Quote Calculator for your niche</li>
+            <li>OR 1 production n8n workflow (Webhook → Sheets/CRM → Alerts)</li>
+            <li>Error handling &amp; mismatch alert notifications</li>
+            <li>Importable JSON + walkthrough setup guide</li>
+            <li>1 revision round included</li>
+          </ul>
+        </div>
+        <a href="mailto:hiep1882002@gmail.com?subject=Order%3A%20Starter%20Automation%20%2F%20Quote%20Tool%20(%2495-%24150)&body=Hi%20FastFlow%2C%0A%0AHere%20is%20the%20repetitive%20task%20I%20want%20automated%3A%0A-%20Business%20type%3A%20%0A-%20Current%20tools%20(Sheets%2C%20n8n%2C%20CRM%2C%20etc.)%3A%20%0A-%20Desired%20output%3A%20" class="btn btn-primary">Book Starter Build →</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <span class="badge" style="background:rgba(245,158,11,0.16); color:var(--gold);">Full Ops Suite</span>
+          <h3 style="margin:10px 0 6px;">Custom Python &amp; Multi-Step Pipeline</h3>
+          <div class="price">$245 <span>flat / quote</span></div>
+          <p style="color:var(--muted); font-size:13px; margin:8px 0 14px;">Delivered in 3–5 days.</p>
+          <ul class="features">
+            <li>End-to-end Quote → Booking → Invoice automation</li>
+            <li>Custom Python data scraper / PDF-to-CSV parser</li>
+            <li>Standalone branded web tool your team owns forever</li>
+            <li>Zapier/Make-to-n8n cost-saving migration</li>
+            <li>14-day post-delivery bug fix warranty</li>
+          </ul>
+        </div>
+        <a href="mailto:hiep1882002@gmail.com?subject=Custom%20Automation%20Suite%20Inquiry%20(%24245%2B)&body=Hi%20FastFlow%2C%0A%0AI%20need%20a%20custom%20automation%20pipeline.%0A-%20Workflow%20description%3A%20%0A-%20Timeline%3A%20" class="btn btn-secondary">Request Custom Quote →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="container">
+    <div class="section-head">
+      <h2>How Every Project Works (Zero Risk)</h2>
+      <p>Simple 3-step delivery built for busy founders and agencies.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="card-body"><h3>1. Send Your Sample</h3><p>Email your messy CSV columns or describe the manual workflow eating your week. We confirm exact fixed price and delivery time upfront.</p></div></div>
+      <div class="card"><div class="card-body"><h3>2. Verify Working Preview</h3><p>See cleaned preview rows or a working interactive demo first so you know edge cases, formatting, and numbers match your business 100%.</p></div></div>
+      <div class="card"><div class="card-body"><h3>3. Full Delivery &amp; Ownership</h3><p>Complete payment securely via PayPal Invoice, Wise, Upwork, or Fiverr and receive your full files, scripts, and simple run guide.</p></div></div>
+    </div>
+  </section>
+
+  <section id="order" class="container">
+    <div class="cta-box">
+      <h2>Ready to Take Repetitive Data Work Off Your Plate?</h2>
+      <p>Test the live demos above, inspect our open-source portfolio on GitHub, or email your task directly for a fast fixed-price quote within a few hours.</p>
+      <div class="hero-actions">
+        <a href="mailto:hiep1882002@gmail.com?subject=New%20Automation%20Project%20Inquiry" class="btn btn-green">Email Order / Request PayPal Invoice →</a>
+        <a href="https://github.com/Hieplm188/fastflow-automation-studio" target="_blank" rel="noopener" class="btn btn-secondary">View GitHub Portfolio ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 FastFlow Automation Studio • B2B Data Cleaning, Instant Quote Calculators &amp; Workflow Automation • Contact: <a href="mailto:hiep1882002@gmail.com" style="color:var(--accent);">hiep1882002@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>

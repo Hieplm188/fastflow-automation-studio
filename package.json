@@ -1,0 +1,12 @@
+{
+  "name": "fastflow-automation-studio",
+  "version": "1.0.0",
+  "description": "FastFlow Automation Studio — B2B Lead Cleaning & Bounce Audit, Instant Quote Calculator, and n8n Workflow Solutions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

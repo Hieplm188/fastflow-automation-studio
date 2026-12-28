@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lead Audit & ROI Studio — Survival Asset #3</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --background: #0f172a; --card: #1e293b; --border: #334155;
+      --foreground: #f8fafc; --muted-foreground: #94a3b8; --placeholder: #64748b;
+      --primary: #38bdf8; --primary-foreground: #0f172a;
+      --secondary: #334155; --secondary-foreground: #f8fafc;
+      --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+    }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--background); color: var(--foreground); font-size: 14px; line-height: 1.5; }
+    .max-w-6xl { max-width: 1152px; margin: 0 auto; padding: 20px 16px; }
+    .space-y-5 > * + * { margin-top: 20px; }
+    .grid { display: grid; gap: 12px; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 1024px) { .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lg\:col-span-2 { grid-column: span 2 / span 2; } .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .rounded-xl { border-radius: 12px; } .rounded-lg { border-radius: 8px; } .rounded-md { border-radius: 6px; }
+    .bg-\[var\(--card\)\] { background: var(--card); } .bg-\[var\(--background\)\] { background: var(--background); }
+    .border { border: 1px solid var(--border); } .p-4 { padding: 16px; } .p-3 { padding: 12px; }
+    button { border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); }
+    #btnLoadSample, #btnRunAudit, #btnExportClean { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    textarea, input[type="text"] { width: 100%; background: var(--background); color: var(--foreground); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    .hidden { display: none; }
+    .drop-active { outline: 2px dashed var(--primary); outline-offset: -4px; }
+    .badge-A { background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 40%, transparent); }
+    .badge-B { background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+    .badge-C { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent); }
+    .badge-FIXABLE { background: color-mix(in srgb, var(--warning) 22%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent); }
+    .badge-DUPLICATE, .badge-REJECT { background: color-mix(in srgb, var(--error) 16%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div style="background:#0b1120;border-bottom:1px solid #26344d;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;"><a href="/" style="color:#38bdf8;font-weight:700;text-decoration:none;">← Back to FastFlow Automation Studio</a><a href="mailto:hiep1882002@gmail.com?subject=FastFlow%20Custom%20Order" style="color:#22c55e;font-weight:600;text-decoration:none;">Order Custom Setup →</a></div>
+  <div class="max-w-6xl mx-auto px-4 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 id="appTitle" class="text-xl font-bold tracking-tight text-[var(--foreground)]">Lead Audit &amp; ROI Studio</h1>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--primary)]">Survival Asset #3</span>
+        </div>
+        <p id="appSubtitle" class="text-xs text-[var(--muted-foreground)] mt-1">
+          Công cụ dọn danh sách khách hàng, lọc trùng SĐT/Email, tự sửa lỗi tên miền &amp; xuất báo cáo chốt sale trong 10 giây (100% xử lý cục bộ trên trình duyệt).
+        </p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btnLang" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
+          VN / EN: Tiếng Việt
+        </button>
+        <button id="btnLoadSample" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          Chạy dữ liệu mẫu (11 Leads)
+        </button>
+      </div>
+    </header>
+
+    <!-- Upload & ROI Controls -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div id="dropZone" class="lg:col-span-2 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-3 transition">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="uploadTitle" class="text-sm font-semibold">1. Tải lên hoặc kéo thả file CSV khách hàng</h2>
+            <p id="uploadHint" class="text-xs text-[var(--muted-foreground)] mt-0.5">Hỗ trợ cột: <code>company, name, email, phone, website</code> (hoặc dán CSV trực tiếp).</p>
+          </div>
+          <label class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">
+            <span id="btnPickFileLabel">Chọn file .CSV</span>
+            <input id="fileInput" type="file" accept=".csv,.txt" class="hidden" />
+          </label>
+        </div>
+        <textarea id="csvInput" rows="4" class="w-full rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5 text-xs font-mono text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" placeholder="company,name,email,phone,website&#10;Nha Khoa ABC,Nguyen Van A,a@gmial.com,0903 123 456,abc.vn"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+            <input id="chkAutoFix" type="checkbox" checked class="accent-[var(--primary)]" />
+            <span id="lblAutoFix">Tự động sửa lỗi tên miền (gmial.com → gmail.com) khi xuất CRM</span>
+          </label>
+          <button id="btnCheckDns" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Live MX/DNS Check</button>
+          <button id="btnRunAudit" type="button" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+            Phân tích &amp; Dọn sạch ngay
+          </button>
+        </div>
+      </div>
+
+      <!-- ROI & Sales Hook Card -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-3">
+        <div>
+          <h2 id="roiTitle" class="text-sm font-semibold">2. Máy tính ROI Chốt Khách</h2>
+          <p id="roiHint" class="text-xs text-[var(--muted-foreground)] mt-0.5">Ước tính chi phí Ads / Cold Outreach lãng phí cho mỗi lead rác.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span id="lblCostPerLead" class="text-[var(--muted-foreground)]">Chi phí / 1 lead rác:</span>
+            <span id="costReadout" class="font-mono font-semibold text-[var(--foreground)]">35,000 ₫</span>
+          </div>
+          <input id="costSlider" type="range" min="1" max="20" step="1" value="3" class="w-full accent-[var(--primary)]" />
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+            <span id="sliderMin">Thấp</span>
+            <span id="sliderMax">Cao (B2B)</span>
+          </div>
+        </div>
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3">
+          <div id="lblSavedMoney" class="text-xs text-[var(--muted-foreground)]">Tiền lãng phí cứu được (ước tính):</div>
+          <div id="kpiSavings" class="text-2xl font-bold tabular-nums text-[var(--success)] mt-0.5">0 ₫</div>
+          <div id="kpiSavingsSub" class="text-xs text-[var(--muted-foreground)] mt-0.5">Chưa có dữ liệu</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3">
+        <div id="kTotalLbl" class="text-xs text-[var(--muted-foreground)]">Tổng dòng đầu vào</div>
+        <div id="kpiTotal" class="text-xl font-bold tabular-nums mt-1">0</div>
+      </div>
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3">
+        <div id="kCleanLbl" class="text-xs text-[var(--muted-foreground)]">Sạch (CRM-Ready)</div>
+        <div id="kpiClean" class="text-xl font-bold tabular-nums text-[var(--success)] mt-1">0</div>
+      </div>
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3">
+        <div id="kTierALbl" class="text-xs text-[var(--muted-foreground)]">Hạng A (B2B VIP)</div>
+        <div id="kpiTierA" class="text-xl font-bold tabular-nums text-[var(--primary)] mt-1">0</div>
+      </div>
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3">
+        <div id="kFixLbl" class="text-xs text-[var(--muted-foreground)]">Cứu được (Sai chính tả)</div>
+        <div id="kpiFixable" class="text-xl font-bold tabular-nums text-[var(--warning)] mt-1">0</div>
+      </div>
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3">
+        <div id="kDupLbl" class="text-xs text-[var(--muted-foreground)]">Trùng lặp đã lọc</div>
+        <div id="kpiDup" class="text-xl font-bold tabular-nums text-[var(--error)] mt-1">0</div>
+      </div>
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3">
+        <div id="kWasteLbl" class="text-xs text-[var(--muted-foreground)]">Tỷ lệ dữ liệu rác</div>
+        <div id="kpiWaste" class="text-xl font-bold tabular-nums text-[var(--error)] mt-1">0%</div>
+      </div>
+    </section>
+
+    <!-- Action Bar & Table -->
+    <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+      <div class="p-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+          <button data-filter="ALL" class="filter-btn px-3 py-1 text-xs font-semibold rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Tất cả</button>
+          <button data-filter="CLEAN" class="filter-btn px-3 py-1 text-xs font-medium rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Sạch (CRM)</button>
+          <button data-filter="ISSUES" class="filter-btn px-3 py-1 text-xs font-medium rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Lỗi / Sửa được</button>
+          <button data-filter="DUPLICATE" class="filter-btn px-3 py-1 text-xs font-medium rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Trùng lặp</button>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <input id="searchBox" type="text" placeholder="Tìm công ty, email, SĐT..." class="px-2.5 py-1 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          <button id="btnCopyPitch" type="button" class="px-3 py-1 text-xs font-medium rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">Copy Báo Cáo Chốt Sale</button>
+          <button id="btnExportClean" type="button" class="px-3 py-1 text-xs font-semibold rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Tải CRM CSV</button>
+          <button id="btnExportBad" type="button" class="px-3 py-1 text-xs font-medium rounded-md bg-[var(--background)] border border-[var(--border)] hover:border-[var(--error)] cursor-pointer">Tải File Lỗi</button>
+        </div>
+      </div>
+
+      <div id="statusToast" class="hidden px-4 py-2 text-xs font-medium bg-[var(--background)] border-b border-[var(--border)] text-[var(--success)]"></div>
+
+      <div class="w-full overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--background)]">
+              <th class="py-2.5 px-3 font-semibold">Tier</th>
+              <th class="py-2.5 px-3 font-semibold">Điểm</th>
+              <th class="py-2.5 px-3 font-semibold">Công ty / Tên</th>
+              <th class="py-2.5 px-3 font-semibold">Email (Gợi ý sửa)</th>
+              <th class="py-2.5 px-3 font-semibold">SĐT Chuẩn hóa</th>
+              <th class="py-2.5 px-3 font-semibold">Vấn đề phát hiện</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody" class="divide-y divide-[var(--border)]">
+            <tr>
+              <td colspan="6" class="py-8 text-center text-[var(--muted-foreground)]">
+                Nhấn "Chạy dữ liệu mẫu (11 Leads)" hoặc tải file CSV để kiểm toán ngay.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SAMPLE_CSV = `company,name,email,phone,website
+Nha Khoa Sai Gon Smile,Nguyen Minh Anh,minhanh@saigonsmile.vn,0903 123 456,https://saigonsmile.vn
+Nha Khoa Sai Gon Smile,Nguyen Minh Anh,minhanh@saigonsmile.vn,84903123456,saigonsmile.vn
+Spa Thanh Xuan,Tran Thu Ha,thuha.spa@gmial.com,0912-888-999,spathanhxuan.com
+Cong Ty Noi That Moc Viet,Le Hoang Nam,nam.le@mocviet.com.vn,0987654321,https://www.mocviet.com.vn/contact
+Shop Thoi Trang Kiki,Pham Linh,info@kikishop.vn,0938111222,kikishop.vn
+Test Spam Lead,Fake User,test123@mailinator.com,12345,
+Dien Lanh Minh Phat,Vo Tan Phat,not-an-email,0977 222 333,dienlanhminhphat.vn
+Cong Ty Logistics An Binh,Do Quang Huy,huy.do@anbinhlogistics.com,0908444555,anbinhlogistics.com
+Cong Ty Logistics An Binh,Do Quang Huy,sales@anbinhlogistics.com,0908 444 555,anbinhlogistics.com
+Agency Digital Nova,Bui Khanh Ly,ly@novadigital.io,0868999000,https://novadigital.io
+Dead Lead Global,John Doe,ceo@yopmail.com,+1-415-555-0199,example.com`;
+
+    const TYPO_DOMAINS = {
+      "gmial.com": "gmail.com", "gamil.com": "gmail.com", "gmal.com": "gmail.com",
+      "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gnail.com": "gmail.com",
+      "hotmial.com": "hotmail.com", "outlok.com": "outlook.com", "yaho.com": "yahoo.com", "yahoo.con": "yahoo.com"
+    };
+    const DISPOSABLE = new Set(["mailinator.com", "guerrillamail.com", "tempmail.com", "10minutemail.com", "yopmail.com", "trashmail.com", "sharklasers.com"]);
+    const ROLE_PREFIXES = new Set(["info", "contact", "support", "admin", "sales", "hello", "noreply", "no-reply", "donotreply", "billing", "hr"]);
+    const FREE_DOMAINS = new Set(["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com", "live.com"]);
+    const EMAIL_RE = /^[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})$/;
+
+    const I18N = {
+      vi: {
+        btnLang: "VN / EN: Tiếng Việt",
+        subtitle: "Công cụ dọn danh sách khách hàng, lọc trùng SĐT/Email, tự sửa lỗi tên miền & xuất báo cáo chốt sale trong 10 giây (100% xử lý cục bộ trên trình duyệt).",
+        btnLoadSample: "Chạy dữ liệu mẫu (11 Leads)",
+        uploadTitle: "1. Tải lên hoặc kéo thả file CSV khách hàng",
+        btnPick: "Chọn file .CSV",
+        autoFix: "Tự động sửa lỗi tên miền (gmial.com → gmail.com) khi xuất CRM",
+        btnRun: "Phân tích & Dọn sạch ngay",
+        roiTitle: "2. Máy tính ROI Chốt Khách",
+        roiHint: "Ước tính chi phí Ads / Outreach lãng phí cho mỗi lead rác.",
+        costPerLead: "Chi phí / 1 lead rác:",
+        savedMoney: "Tiền lãng phí cứu được (ước tính):",
+        kTotal: "Tổng dòng đầu vào", kClean: "Sạch (CRM-Ready)", kTierA: "Hạng A (B2B VIP)",
+        kFix: "Cứu được (Sai chính tả)", kDup: "Trùng lặp đã lọc", kWaste: "Tỷ lệ dữ liệu rác",
+        copyPitch: "Copy Báo Cáo Chốt Sale", exportClean: "Tải CRM CSV", exportBad: "Tải File Lỗi",
+        searchPh: "Tìm công ty, email, SĐT...",
+        costSteps: [10000, 20000, 35000, 50000, 75000, 100000, 125000, 150000, 180000, 200000, 250000, 300000, 350000, 400000, 500000, 600000, 700000, 800000, 900000, 1000000],
+        fmtMoney: (n) => n.toLocaleString("vi-VN") + " ₫"
+      },
+      en: {
+        btnLang: "VN / EN: English",
+        subtitle: "Client-side B2B lead cleaner, multi-key deduplicator, typo auto-fixer & bounce-ROI sales audit generator (100% local in browser).",
+        btnLoadSample: "Load Demo (11 Leads)",
+        uploadTitle: "1. Upload or Drop Client Lead CSV",
+        btnPick: "Pick .CSV File",
+        autoFix: "Auto-apply domain typo fixes (gmial.com → gmail.com) on CRM export",
+        btnRun: "Run Audit & Clean Now",
+        roiTitle: "2. Client ROI Sales Calculator",
+        roiHint: "Estimate wasted outreach / bounce cost per bad lead.",
+        costPerLead: "Cost / bad lead:",
+        savedMoney: "Estimated Wasted Spend Avoided:",
+        kTotal: "Total Raw Leads", kClean: "Clean (CRM-Ready)", kTierA: "Tier A (B2B VIP)",
+        kFix: "Recovered (Typos)", kDup: "Duplicates Removed", kWaste: "Bad Data Rate",
+        copyPitch: "Copy Client Audit Pitch", exportClean: "Download CRM CSV", exportBad: "Download Bad CSV",
+        searchPh: "Search company, email, phone...",
+        costSteps: [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 7.5, 10, 12, 15, 18, 20, 25, 30, 35, 40, 50],
+        fmtMoney: (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      }
+    };
+
+    let state = { lang: "vi", filter: "ALL", search: "", records: [], stats: null };
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { cell += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === ",") { row.push(cell.trim()); cell = ""; }
+          else if (ch === "\n" || ch === "\r") {
+            if (ch === "\r" && next === "\n") i++;
+            row.push(cell.trim());
+            if (row.some(Boolean)) rows.push(row);
+            row = []; cell = "";
+          } else { cell += ch; }
+        }
+      }
+      if (cell.length || row.length) {
+        row.push(cell.trim());
+        if (row.some(Boolean)) rows.push(row);
+      }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.toLowerCase().trim());
+      return rows.slice(1).map(cols => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = (cols[idx] || "").trim());
+        return obj;
+      });
+    }
+
+    function normalizePhone(raw) {
+      const d = (raw || "").replace(/\D+/g, "");
+      if (!d) return { norm: "", ok: false };
+      if (d.startsWith("0") && d.length === 10) return { norm: "+84" + d.slice(1), ok: true };
+      if (d.startsWith("84") && d.length === 11) return { norm: "+" + d, ok: true };
+      if (d.length === 9 && "35789".includes(d[0])) return { norm: "+84" + d, ok: true };
+      if (d.length >= 10 && d.length <= 15) return { norm: "+" + d, ok: true };
+      return { norm: (raw || "").trim(), ok: false };
+    }
+
+    function normalizeDomain(url) {
+      return (url || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+    }
+
+    function auditData(csvText) {
+      const rawRows = parseCSV(csvText);
+      const seenEmail = new Set(), seenPhone = new Set(), seenCompany = new Set();
+      const records = [];
+      let clean = 0, tierA = 0, fixable = 0, dup = 0, reject = 0;
+
+      for (const r of rawRows) {
+        const company = r.company || r.organization || r.shop || "";
+        const name = r.name || r.full_name || r.contact || "";
+        const email = (r.email || r.mail || "").toLowerCase();
+        const phoneRes = normalizePhone(r.phone || r.mobile || r.sdt || "");
+        const websiteDomain = normalizeDomain(r.website || r.url || r.domain || "");
+
+        const issues = [];
+        let suggestedFix = "", emailStatus = "missing", emailDomain = "", score = 0;
+
+        if (email) {
+          if (!EMAIL_RE.test(email)) {
+            emailStatus = "invalid_syntax";
+            issues.push("invalid_email_syntax");
+          } else {
+            const [local, dom] = email.split("@");
+            emailDomain = dom;
+            if (TYPO_DOMAINS[dom]) {
+              emailStatus = "typo_domain";
+              suggestedFix = `${local}@${TYPO_DOMAINS[dom]}`;
+              issues.push(`typo:${dom}→${TYPO_DOMAINS[dom]}`);
+            } else if (DISPOSABLE.has(dom)) {
+              emailStatus = "disposable";
+              issues.push("disposable_email");
+            } else {
+              emailStatus = "valid";
+              score += 45;
+              if (ROLE_PREFIXES.has(local)) { issues.push("role_email"); score -= 10; }
+              if (!FREE_DOMAINS.has(dom)) score += 15;
+            }
+          }
+        }
+        if (phoneRes.ok) score += 25;
+        else if (r.phone || r.mobile || r.sdt) issues.push("invalid_phone");
+        if (company) score += 10;
+        if (name) score += 5;
+        if (websiteDomain) {
+          score += 5;
+          if (emailDomain && !FREE_DOMAINS.has(emailDomain) && websiteDomain === emailDomain) score += 5;
+        }
+        score = Math.max(0, Math.min(100, score));
+
+        let tier = "REJECT";
+        if (emailStatus === "typo_domain") tier = "FIXABLE";
+        else if ((emailStatus === "disposable" || emailStatus === "invalid_syntax") && !phoneRes.ok) tier = "REJECT";
+        else if (score >= 80) tier = "A";
+        else if (score >= 55) tier = "B";
+        else if (score >= 30) tier = "C";
+
+        const keyEmail = emailStatus === "valid" ? email : "";
+        const keyPhone = phoneRes.ok ? phoneRes.norm : "";
+        const keyComp = (company && websiteDomain) ? `${company.toLowerCase()}|${websiteDomain}` : "";
+
+        let isDup = false;
+        if (keyEmail && seenEmail.has(keyEmail)) { isDup = true; issues.push("duplicate_email"); }
+        else if (keyPhone && seenPhone.has(keyPhone)) { isDup = true; issues.push("duplicate_phone"); }
+        else if (keyComp && seenCompany.has(keyComp)) { isDup = true; issues.push("duplicate_company"); }
+
+        if (isDup) {
+          tier = "DUPLICATE";
+          dup++;
+        } else {
+          if (keyEmail) seenEmail.add(keyEmail);
+          if (keyPhone) seenPhone.add(keyPhone);
+          if (keyComp) seenCompany.add(keyComp);
+          if (tier === "A") { clean++; tierA++; }
+          else if (tier === "B" || tier === "C") clean++;
+          else if (tier === "FIXABLE") fixable++;
+          else reject++;
+        }
+
+        records.push({
+          tier, score, company, name, email, emailStatus, suggestedFix,
+          phone: phoneRes.norm, phoneOk: phoneRes.ok, websiteDomain,
+          issues: issues.length ? issues.join(", ") : "OK"
+        });
+      }
+
+      const total = records.length;
+      const badTotal = dup + reject + fixable;
+      const wastePct = total ? ((badTotal / total) * 100).toFixed(1) : "0.0";
+      state.records = records;
+      state.stats = { total, clean, tierA, fixable, dup, reject, badTotal, wastePct };
+      renderAll();
+    }
+
+    function currentCostUnit() {
+      const cfg = I18N[state.lang];
+      const idx = Math.max(0, Math.min(cfg.costSteps.length - 1, Number(document.getElementById("costSlider").value) - 1));
+      return cfg.costSteps[idx];
+    }
+
+    function renderAll() {
+      const cfg = I18N[state.lang];
+      const unitCost = currentCostUnit();
+      document.getElementById("costReadout").textContent = cfg.fmtMoney(unitCost);
+
+      if (state.stats) {
+        const s = state.stats;
+        document.getElementById("kpiTotal").textContent = s.total;
+        document.getElementById("kpiClean").textContent = s.clean;
+        document.getElementById("kpiTierA").textContent = s.tierA;
+        document.getElementById("kpiFixable").textContent = s.fixable;
+        document.getElementById("kpiDup").textContent = s.dup;
+        document.getElementById("kpiWaste").textContent = s.wastePct + "%";
+        const saved = s.badTotal * unitCost;
+        document.getElementById("kpiSavings").textContent = cfg.fmtMoney(saved);
+        document.getElementById("kpiSavingsSub").textContent = state.lang === "vi"
+          ? `Loại bỏ ${s.badTotal} dòng rác/trùng/lỗi trên ${s.total} leads`
+          : `Prevented ${s.badTotal} bad/duplicate sends out of ${s.total} leads`;
+      }
+
+      const q = state.search.toLowerCase();
+      const filtered = state.records.filter(r => {
+        if (state.filter === "CLEAN" && !["A", "B", "C"].includes(r.tier)) return false;
+        if (state.filter === "ISSUES" && !["FIXABLE", "REJECT"].includes(r.tier)) return false;
+        if (state.filter === "DUPLICATE" && r.tier !== "DUPLICATE") return false;
+        if (q && ![r.company, r.name, r.email, r.phone, r.issues].join(" ").toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById("resultsBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-[var(--muted-foreground)]">${state.lang === "vi" ? "Không có dòng phù hợp bộ lọc." : "No leads match this filter."}</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-[var(--background)]/60">
+          <td class="py-2 px-3"><span class="inline-block px-2 py-0.5 rounded font-semibold text-xs badge-${r.tier}">${r.tier}</span></td>
+          <td class="py-2 px-3 font-mono tabular-nums font-semibold">${r.score}</td>
+          <td class="py-2 px-3"><div class="font-medium text-[var(--foreground)]">${esc(r.company || "—")}</div><div class="text-[var(--muted-foreground)]">${esc(r.name)}</div></td>
+          <td class="py-2 px-3 font-mono">${esc(r.email || "—")}${r.suggestedFix ? `<div class="text-[var(--success)] font-semibold">→ ${esc(r.suggestedFix)}</div>` : ""}</td>
+          <td class="py-2 px-3 font-mono tabular-nums">${esc(r.phone || "—")}</td>
+          <td class="py-2 px-3 text-[var(--muted-foreground)]">${esc(r.issues)}</td>
+        </tr>`).join("");
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("statusToast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3500);
+    }
+
+    function downloadCSV(filename, rows) {
+      const headers = ["tier", "score", "company", "name", "email", "phone_normalized", "website_domain", "issues"];
+      const lines = [headers.join(",")];
+      const autoFix = document.getElementById("chkAutoFix").checked;
+      for (const r of rows) {
+        const finalEmail = (autoFix && r.suggestedFix) ? r.suggestedFix : r.email;
+        const vals = [r.tier, r.score, r.company, r.name, finalEmail, r.phone, r.websiteDomain, r.issues]
+          .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
+        lines.push(vals.join(","));
+      }
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function applyLang() {
+      const c = I18N[state.lang];
+      document.getElementById("btnLang").textContent = c.btnLang;
+      document.getElementById("appSubtitle").textContent = c.subtitle;
+      document.getElementById("btnLoadSample").textContent = c.btnLoadSample;
+      document.getElementById("uploadTitle").textContent = c.uploadTitle;
+      document.getElementById("btnPickFileLabel").textContent = c.btnPick;
+      document.getElementById("lblAutoFix").textContent = c.autoFix;
+      document.getElementById("btnRunAudit").textContent = c.btnRun;
+      document.getElementById("roiTitle").textContent = c.roiTitle;
+      document.getElementById("roiHint").textContent = c.roiHint;
+      document.getElementById("lblCostPerLead").textContent = c.costPerLead;
+      document.getElementById("lblSavedMoney").textContent = c.savedMoney;
+      document.getElementById("kTotalLbl").textContent = c.kTotal;
+      document.getElementById("kCleanLbl").textContent = c.kClean;
+      document.getElementById("kTierALbl").textContent = c.kTierA;
+      document.getElementById("kFixLbl").textContent = c.kFix;
+      document.getElementById("kDupLbl").textContent = c.kDup;
+      document.getElementById("kWasteLbl").textContent = c.kWaste;
+      document.getElementById("btnCopyPitch").textContent = c.copyPitch;
+      document.getElementById("btnExportClean").textContent = c.exportClean;
+      document.getElementById("btnExportBad").textContent = c.exportBad;
+      document.getElementById("searchBox").placeholder = c.searchPh;
+      renderAll();
+    }
+
+    document.getElementById("btnLang").addEventListener("click", () => {
+      state.lang = state.lang === "vi" ? "en" : "vi";
+      applyLang();
+    });
+    document.getElementById("btnLoadSample").addEventListener("click", () => {
+      document.getElementById("csvInput").value = SAMPLE_CSV;
+      auditData(SAMPLE_CSV);
+      showToast(state.lang === "vi" ? "Đã kiểm toán xong 11 leads mẫu!" : "Audited 11 demo leads!");
+    });
+    document.getElementById("btnRunAudit").addEventListener("click", () => {
+      const txt = document.getElementById("csvInput").value.trim();
+      if (!txt) return;
+      auditData(txt);
+    });
+    document.getElementById("costSlider").addEventListener("input", renderAll);
+    document.getElementById("searchBox").addEventListener("input", (e) => { state.search = e.target.value; renderAll(); });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-3 py-1 text-xs font-medium rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer";
+        });
+        btn.className = "filter-btn px-3 py-1 text-xs font-semibold rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer";
+        renderAll();
+      });
+    });
+
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById("csvInput").value = ev.target.result;
+        auditData(ev.target.result);
+        showToast(`Đã đọc file ${file.name}`);
+      };
+      reader.readAsText(file);
+    });
+
+    const dz = document.getElementById("dropZone");
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("drop-active"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("drop-active"));
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault(); dz.classList.remove("drop-active");
+      const file = e.dataTransfer.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById("csvInput").value = ev.target.result;
+        auditData(ev.target.result);
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btnExportClean").addEventListener("click", () => {
+      const autoFix = document.getElementById("chkAutoFix").checked;
+      const rows = state.records.filter(r => ["A", "B", "C"].includes(r.tier) || (autoFix && r.tier === "FIXABLE"));
+      if (!rows.length) return;
+      downloadCSV("clean_leads_crm_ready.csv", rows);
+      showToast(state.lang === "vi" ? `Đã tải ${rows.length} leads sạch chuẩn CRM!` : `Downloaded ${rows.length} clean CRM leads!`);
+    });
+
+    document.getElementById("btnExportBad").addEventListener("click", () => {
+      const rows = state.records.filter(r => ["DUPLICATE", "FIXABLE", "REJECT"].includes(r.tier));
+      if (!rows.length) return;
+      downloadCSV("rejected_or_fixable_leads.csv", rows);
+      showToast(`Exported ${rows.length} audit rows.`);
+    });
+
+    document.getElementById("btnCopyPitch").addEventListener("click", async () => {
+      if (!state.stats) return;
+      const s = state.stats;
+      const cfg = I18N[state.lang];
+      const saved = cfg.fmtMoney(s.badTotal * currentCostUnit());
+      const pitch = state.lang === "vi"
+        ? `BÁO CÁO KIỂM TOÁN DỮ LIỆU LEAD (MẪU THỬ)\n- Tổng kiểm tra: ${s.total} leads\n- Đạt chuẩn CRM: ${s.clean} leads (Hạng A B2B: ${s.tierA})\n- Phát hiện ${s.wastePct}% lỗi/rác (${s.dup} trùng SĐT/Email, ${s.fixable} sai chính tả domain cứu lại được, ${s.reject} rác/spam)\n- Ước tính tránh lãng phí ngay: ${saved}\n=> Gửi mình danh sách đầy đủ để dọn sạch toàn bộ trong 24h nhé!`
+        : `LEAD DATA & BOUNCE-RISK AUDIT SUMMARY\n- Audited: ${s.total} leads\n- CRM-Ready Clean: ${s.clean} (Tier A B2B: ${s.tierA})\n- Detected ${s.wastePct}% bad data (${s.dup} duplicates, ${s.fixable} recoverable typos, ${s.reject} disposable/invalid)\n- Est. wasted outreach saved: ${saved}\n=> Reply with your full list for a 24h flat-rate cleanup or automated pipeline.`;
+      try {
+        await navigator.clipboard.writeText(pitch);
+        showToast(state.lang === "vi" ? "Đã copy báo cáo chốt sale vào clipboard!" : "Copied client pitch summary!");
+      } catch {
+        prompt("Copy report:", pitch);
+      }
+    });
+
+    // Auto-run sample on initial open so user sees live value immediately
+    document.getElementById("csvInput").value = SAMPLE_CSV;
+    auditData(SAMPLE_CSV);
+
+    document.getElementById("btnCheckDns").addEventListener("click", async () => {
+      if (!state.records.length) return;
+      const domains = [...new Set(state.records.filter(r => r.email && r.email.includes("@")).map(r => r.email.split("@")[1]))];
+      if (!domains.length) return;
+      showToast("Checking live MX/DNS for " + domains.length + " domains...");
+      try {
+        const resp = await fetch("/api/check-dns", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ domains })
+        });
+        const data = await resp.json();
+        const map = data.results || {};
+        let deadCount = 0;
+        for (const r of state.records) {
+          if (r.email && r.email.includes("@")) {
+            const dom = r.email.split("@")[1];
+            const chk = map[dom];
+            if (chk && !chk.valid && r.emailStatus === "valid") {
+              deadCount++;
+              r.emailStatus = "dead_domain";
+              r.issues = r.issues === "OK" ? "dns_unresolved" : r.issues + ", dns_unresolved";
+              r.score = Math.max(0, r.score - 45);
+              r.tier = r.phoneOk ? "C" : "REJECT";
+            }
+          }
+        }
+        renderAll();
+        showToast("Live DNS complete: checked " + (data.checked || 0) + " domains (" + deadCount + " unreachable flagged).");
+      } catch (e) {
+        showToast("Live DNS check unavailable in offline mode.");
+      }
+    });
+  </script>
+</body>
+</html>
