@@ -2,6 +2,10 @@
 
 > **B2B Lead Cleaning & Bounce-Risk Audit • Instant Quote & Invoice Calculator • Production n8n Workflows**
 
+🌐 **Live Website & Interactive Demos**: https://fastflow-automation-studio-765206858050.asia-east1.run.app  
+- **Try Live Lead Auditor (+ MX/DNS check)**: https://fastflow-automation-studio-765206858050.asia-east1.run.app/lead-audit  
+- **Try Live Instant Quote Calculator**: https://fastflow-automation-studio-765206858050.asia-east1.run.app/quote-studio
+
 ![B2B Lead Cleaning and Audit](public/assets/gig1_lead_cleaning.jpg)
 
 ![Instant Quote Calculator and n8n](public/assets/gig2_quote_automation.jpg)
